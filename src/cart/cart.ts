@@ -25,6 +25,10 @@ export function addItem(cart: Cart, item: CartItem): Cart {
   return { ...cart, items: [...cart.items, item] };
 }
 
+export function removeItem(cart: Cart, sku: string): Cart {
+  return { ...cart, items: cart.items.filter((i) => i.sku !== sku) };
+}
+
 export function subtotal(cart: Cart): Cents {
   return cart.items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
 }
