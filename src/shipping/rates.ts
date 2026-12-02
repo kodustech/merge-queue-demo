@@ -7,6 +7,12 @@ const FLAT_RATE: Record<Region, Cents> = {
   international: 1999,
 };
 
-export function shippingFor(region: Region): Cents {
+/** Domestic orders at or above this subtotal ship free. */
+export const FREE_SHIPPING_THRESHOLD: Cents = 5000;
+
+export function shippingFor(region: Region, subtotal: Cents): Cents {
+  if (region === "domestic" && subtotal >= FREE_SHIPPING_THRESHOLD) {
+    return 0;
+  }
   return FLAT_RATE[region];
 }
